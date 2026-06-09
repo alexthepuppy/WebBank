@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      # Persist the SQLite database between container restarts.
+      # The PHP code opens 'database/main.db' relative to the document root.
+      - ./database:/var/www/html/database
+    environment:
+      # Set to 'production' (or remove) when you don't want PHP errors on screen.
+      - APP_ENV=development
